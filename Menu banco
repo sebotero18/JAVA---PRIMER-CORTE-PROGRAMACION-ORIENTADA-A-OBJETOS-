@@ -1,0 +1,143 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
+
+package com.mycompany.menubanco;
+
+/**
+ *
+ * @author usuario
+ */
+
+        import java.util.Scanner;
+public class MenuBanco {
+
+    public static void main(String[] args) {
+
+        Scanner entrada = new Scanner(System.in);       //objeto (para leer los datos que se ingresen
+
+        
+//creamos OBJETO(primer cuenta) de CLASE(cuenta bancaria)
+        cuentaBancaria cuenta1 = new cuentaBancaria();
+    //Asiganmos valores a los atributos (numCuenta, titCuenta y saldo) del objeto (cuenta1)
+        cuenta1.numeroDeCuenta = "0001 - Cuenta 1";            
+        cuenta1.titularCuenta = "Sebastian Otero";
+        cuenta1.saldo = 250;
+
+
+        int opcion;                 //Variable que guardara la opcion del menu
+        boolean salir = false;      //controla cuando el programa se cierra(mientras sea false el menu sigue)
+
+        
+//Bucle(while) que se cumple mientras "salir" no se cumpla
+        while (salir == false) {
+            
+          //datos y sus funciones (Metodos)
+            System.out.println("                        ");
+            System.out.println("------ BANCO EAN ------ ");
+            System.out.println("                        ");
+            System.out.println("1 --> Estado de cuenta");
+            System.out.println("2 --> Consignar dinero");
+            System.out.println("3 --> Retirar dinero");
+            System.out.println("4 --> Ver movimientos");
+            System.out.println("5 --> Salir");
+            System.out.print("Seleccione una opcion: ");
+
+            opcion = entrada.nextInt();         //leer lo digitado por el usuario
+
+    //Comparar el valor(opcion) dependiendo de l caso
+            switch (opcion) {
+                case 1:
+                    cuenta1.Consultar();
+                    break;
+
+                case 2:
+                    System.out.println("Ingrese el monto que desea consignar");
+                    double consignacion = entrada.nextDouble();     //guardando el monto como consignacion
+                    cuenta1.Consignar(consignacion);
+                    break;
+
+                case 3:
+                    System.out.print("Ingrese monto a retirar: ");
+                    double retirar = entrada.nextDouble();
+                    cuenta1.Retirar(retirar);
+                    break;
+
+                case 4:
+                    cuenta1.verMovimientos();
+                    break;
+
+                case 5:
+                    System.out.println("Gracias por usar Banco EAN. Hasta pronto.");
+                    salir = true;       //si la persona desea salir, salir se vuelve = true (el bucle se cierra)
+                    break;
+
+                default:
+                    System.out.println("Opcion invalida.");
+            } //switch
+        } //while
+    } //main
+} //Clase banco (ahora podemos hacer una nueva clase)
+
+
+
+//nueva clase 
+    class cuentaBancaria {
+
+//datos de la cuenta
+    String titularCuenta;
+    String numeroDeCuenta;
+    double saldo;
+    String movimientos = "";        //Guarda el historial de movimientos (en ceros)
+
+    
+//iniciamos con los metodos (que dependiendo del caso, se verán reflejados en el swithc)
+   
+    //creamos metodo (consignar), será llamado cuando lo necesitemos
+    void Consignar(double monto) {
+        if (monto > 0) {
+            saldo += monto;
+            movimientos += "+ " + monto + " (Consignacion)\n";
+            System.out.println("Consignacion exitosa.");
+        } else {
+            System.out.println("Monto invalido.");
+        }
+    }
+
+    void Retirar(double monto) {
+        if (monto > saldo) {
+            System.out.println("Saldo insuficiente.");
+        } else if (monto <= 0) {
+            System.out.println("Monto invalido.");
+        } else {
+            saldo -= monto;     //resta el monto al saldo
+            movimientos += "- " + monto + " (Retiro) ";   //" -67 (retiro) " - se verá al consultar los movimientos
+            System.out.println("Retiro exitoso.");
+        }
+    }
+
+    void Consultar() {
+        System.out.println("\n--------- BANCO EAN --------");
+        System.out.println("Titular: " + titularCuenta);
+        System.out.println("Numero de cuenta: " + numeroDeCuenta);
+        System.out.println("Saldo actual: " + saldo);
+    }
+
+    void verMovimientos() {
+        System.out.println("\n--- HISTORIAL DE MOVIMIENTOS ---");
+        if (movimientos.isEmpty()) {
+            System.out.println("No hay movimientos registrados.");
+        } else {
+            System.out.println(movimientos);
+        }
+    }
+}
+
+
+/*
+
+ES UN CICLO, ES DECIR, MIENTRAS SE CUMPLA LA PRIMER PARTE (ES DECIR QUE LA
+PERSONA INTERACTUE CON LAS -OPCIONES-, LA SEGUNDA PARTE DECIDE QUE MOSTRAR AL
+USUARIO
+
+*/
